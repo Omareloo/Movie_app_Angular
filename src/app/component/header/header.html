@@ -1,0 +1,39 @@
+<nav class="navbar navbar-light bg-warning px-4" >
+  <a class="navbar-brand fw-bold" href="#">{{ t('appName') }}</a>
+
+  <div class="d-flex align-items-center gap-3">
+    <div class="dropdown">
+      <a
+        class="btn btn-light btn-sm dropdown-toggle fw-semibold"
+        role="button"
+        data-bs-toggle="dropdown"
+        aria-expanded="false"
+      >
+        {{ currentLang.toUpperCase() }}
+      </a>
+      <ul class="dropdown-menu">
+        @for(lang of languages; track lang) {
+        <li>
+          <button type="button" class="dropdown-item" (click)="changeLanguage(lang)">
+            {{ lang.toUpperCase() }}
+          </button>
+        </li>
+        }
+      </ul>
+    </div>
+
+    <a routerLink="/favorites" class="text-dark fw-semibold text-decoration-none">
+      <i class="bi bi-heart-fill me-1"> {{ t('favorites') }} {{ favCount }}</i>
+    </a>
+    <a routerLink="/watchList" class="text-dark fw-semibold text-decoration-none">
+      {{ t('watchlist') }}
+    </a>
+
+    <a routerLink="/account-details" class="text-dark fw-semibold text-decoration-none">
+      <i class="bi bi-person-circle fs-4"></i>
+    </a>
+    <a routerLink="/login" class="text-dark fw-semibold text-decoration-none">
+      <i class="bi bi-box-arrow-right fs-4" (click)="logout()"></i>
+    </a>
+  </div>
+</nav>
